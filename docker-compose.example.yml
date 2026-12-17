@@ -1,0 +1,36 @@
+# Beispiel-Setup für Backend + Frontend.
+#
+# Lokal bauen und starten:
+#   docker compose -f docker-compose.example.yml up --build
+#
+# Mit Images aus der Registry (z.B. auf einem Server):
+#   IMAGE_PREFIX=ghcr.io/<owner>/<repo> docker compose -f docker-compose.example.yml pull
+#   IMAGE_PREFIX=ghcr.io/<owner>/<repo> docker compose -f docker-compose.example.yml up -d
+#
+# Frontend: http://localhost:8080
+# Backend:  http://localhost:5162
+
+services:
+  backend:
+    image: ${IMAGE_PREFIX:-event-invitation}-backend:${IMAGE_TAG:-latest}
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "5162:8080"
+    volumes:
+      - event-data:/data
+
+  frontend:
+    image: ${IMAGE_PREFIX:-event-invitation}-frontend:${IMAGE_TAG:-latest}
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      # Adresse, über die der Browser das Backend erreicht (nicht der Service-Name)
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:5162}
+    depends_on:
+      - backend
+
+volumes:
+  event-data:

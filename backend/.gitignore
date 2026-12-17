@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# User-specific
+*.user
+*.suo
+*.rsuser
+.vs/
+
+# Rider
+.idea/
+
+# Test results
+TestResults/
+*.trx
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal

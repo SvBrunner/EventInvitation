@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Page Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+    <link rel='stylesheet' href='styles/main.css'>
+    <script src="scripts/config.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/attendee-table.js"></script>
+    <script src="scripts/image-selector.js"></script>
+    <script src="scripts/registration-cookie.js"></script>
+    <script src="scripts/main.js"></script>
+</head>
+
+<body class="container ">
+    <main class="row m-10  background">
+
+        <form id="submissionForm" class="invite-card">
+
+            <h1 class="invite-title">Grossi Iiiladig</h1>
+            <p>Chunsch a mim Geburtstag verbii? <br>
+                Wär am 28.12. am obig, gnaueri Infos folged. Ums (für mich)
+                unkompliziert zmache, würd ich für Esse luege und wär froh, wenn jede chli was chönt mitbringe a Getränk
+                / Snacks.
+                <br>Freu mi uf eu!
+            </p>
+            <div class="mb-3 input-group">
+                <label for="identity" class="input-group-text">Wer bisch du?</label>
+                <input required id="identity" class="form-control" type="text" placeholder="Din Name...">
+            </div>
+
+            <div class="mb-3 input-group">
+                <label for="mitbringsel" class="input-group-text">Was bringsch mit?</label>
+                <input required id="mitbringsel" class="form-control" type="text" placeholder="Ich bringe mit...">
+            </div>
+            <div class="form-field mb-3 mt-5">
+                <input class="check" id="agbs" required type="checkbox" />
+                <label for="agbs">Ich akzeptiere das mini date mega kacke gschützt sind</label>
+            </div>
+            <button class="btn-solid theme-primary w-100" type="submit">Abschicke</button>
+        </form>
+        <figure class="figure">
+            <img id="werbebild" class="img-thumbnail" />
+        </figure>
+    </main>
+    <section class="row m-10 guest-list">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Mitbringsel</th>
+                </tr>
+            </thead>
+            <tbody id="attendeesTableBody">
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>
